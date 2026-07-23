@@ -1,75 +1,694 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Will It Fit In A Quarter?</title>
-  <style>
-    :root{--bg:#0b1020;--panel:#111936;--panel2:#172044;--ink:#eef4ff;--muted:#9fb0d0;--line:#263257;--accent:#78f0c4;--accent2:#8fb7ff;--warn:#ffd166;--bad:#ff7a90;--good:#65d88a;--shadow:0 20px 60px rgba(0,0,0,.35)}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top left,#1c2d64 0,#0b1020 38%,#080b16 100%);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif} 
-    header{padding:28px 28px 12px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap} h1{font-size:clamp(28px,4vw,52px);margin:0;letter-spacing:-.05em;line-height:.92}.tag{color:var(--accent);font-weight:800;letter-spacing:.02em;text-transform:uppercase}.sub{max-width:780px;color:var(--muted);font-size:16px}.shell{padding:0 28px 40px}.panel{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.11);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
-    .controls{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr));gap:12px;padding:16px;margin-bottom:18px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em} input,select,button{font:inherit} input,select{width:100%;background:#0d1430;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 11px;outline:none} input:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(143,183,255,.14)} button{border:0;border-radius:12px;padding:10px 13px;background:var(--accent2);color:#071022;font-weight:800;cursor:pointer} button.secondary{background:#25335d;color:var(--ink)}button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line)} button:hover{filter:brightness(1.07)}
-    .summary{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:12px;margin-bottom:18px}.card{padding:16px}.metric{font-size:26px;font-weight:900;letter-spacing:-.04em}.label{color:var(--muted);font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.06em}.layout{display:grid;grid-template-columns:minmax(420px,.95fr) minmax(560px,1.35fr);gap:18px;align-items:start}.section-title{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}h2{margin:0;font-size:16px}.table-wrap{overflow:auto;max-height:74vh}table{width:100%;border-collapse:separate;border-spacing:0} th,td{border-bottom:1px solid rgba(255,255,255,.08);padding:9px 8px;text-align:left;vertical-align:middle;white-space:nowrap}th{position:sticky;top:0;background:#121a38;color:var(--muted);z-index:3;font-size:12px;text-transform:uppercase;letter-spacing:.05em}td input,td select{padding:7px 8px;border-radius:9px;min-width:68px}.name{min-width:170px}.ticket{min-width:90px}.tiny{width:60px}.handle{cursor:grab;color:var(--accent);font-weight:900}.swim{background:rgba(120,240,196,.08);color:var(--accent);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.off{opacity:.55}.grid{overflow:auto;max-height:74vh}.roadmap th:first-child,.roadmap td:first-child{position:sticky;left:0;background:#111936;z-index:2}.roadmap th:first-child{z-index:4}.cellbar{height:8px;background:#24335e;border-radius:99px;overflow:hidden;margin-top:4px}.fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px}.load.good{color:var(--good)}.load.warn{color:var(--warn)}.load.bad{color:var(--bad)}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.note{padding:12px 16px;color:var(--muted);border-top:1px solid rgba(255,255,255,.08);font-size:13px}.toast{position:fixed;right:20px;bottom:20px;background:#14204a;border:1px solid rgba(255,255,255,.16);color:var(--ink);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s}.toast.show{opacity:1;transform:none}@media(max-width:1050px){.controls{grid-template-columns:repeat(2,1fr)}.summary,.layout{grid-template-columns:1fr}.table-wrap,.grid{max-height:none}} 
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CC Roadmap Capacity Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1F5;
+  --panel:#FFFFFF;
+  --ink:#0F1720;
+  --soft:#5C6775;
+  --faint:#8A94A2;
+  --line:#D8DFE7;
+  --hair:#E8ECF1;
+  --transition:#12626B;
+  --migration:#3A3E8F;
+  --single:#6B4E7A;
+  --ok:#2C6E52;
+  --warn:#96700F;
+  --over:#A8271C;
+  --done:#2C6E52;
+  --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);
+  background-size:28px 28px;
+  font-size:14px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1680px;margin:0 auto;padding:22px 20px 60px}
+
+/* Masthead */
+.masthead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.title{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+.subtitle{font-family:var(--mono);font-size:11.5px;color:var(--soft);letter-spacing:.02em;margin-top:5px}
+.headline{display:flex;gap:26px;flex-wrap:wrap}
+.hl{text-align:right}
+.hl .k{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.hl .v{font-family:var(--mono);font-size:21px;font-weight:600;letter-spacing:-.01em}
+.hl .v.finish{color:var(--over)}
+
+/* Panels */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;margin-bottom:16px}
+.panel-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.panel-hd h2{margin:0;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.panel-bd{padding:14px}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+input[type=number],select{font-family:var(--mono);font-size:13px;padding:5px 7px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+input[type=number]{width:64px}
+input[type=number]:focus,select:focus,button:focus-visible{outline:2px solid var(--transition);outline-offset:1px}
+.segmented{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.segmented button{font-family:var(--mono);font-size:12px;font-weight:500;padding:6px 11px;border:none;border-right:1px solid var(--line);background:var(--panel);color:var(--soft);cursor:pointer}
+.segmented button:last-child{border-right:none}
+.segmented button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{font-family:var(--sans);font-size:12.5px;font-weight:500;padding:7px 13px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--soft)}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.derived{font-family:var(--mono);font-size:19px;font-weight:600;color:var(--transition)}
+.derived small{display:block;font-size:10px;font-weight:400;color:var(--faint);letter-spacing:.04em}
+
+/* Capacity ribbon: the signature element */
+.ribbon{display:flex;gap:3px;overflow-x:auto;padding:2px 0 0}
+.rib{flex:0 0 108px;border-top:2px solid var(--line)}
+.rib .lab{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:5px 0 4px;letter-spacing:.02em}
+.rib .gauge{height:34px;background:var(--hair);position:relative;overflow:hidden}
+.rib .fill{position:absolute;left:0;bottom:0;width:100%;background:var(--transition);opacity:.82}
+.rib .num{font-family:var(--mono);font-size:10px;color:var(--soft);padding-top:4px;display:flex;justify-content:space-between}
+.rib.full{border-top-color:var(--ink)}
+.rib.full .fill{background:var(--ink)}
+.rib.tail .fill{background:var(--warn)}
+
+/* Grid */
+.gridscroll{overflow-x:auto}
+table.grid{border-collapse:collapse;font-size:12px;min-width:100%}
+table.grid th,table.grid td{border-bottom:1px solid var(--hair);padding:0;text-align:center;vertical-align:middle}
+table.grid thead th{position:sticky;top:0;z-index:3;background:var(--panel);font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--soft);padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.grid th.rowhd,table.grid td.rowhd{
+  position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;
+  padding:6px 12px 6px 10px;min-width:330px;max-width:330px;border-right:1px solid var(--line);
+}
+table.grid thead th.rowhd{z-index:4}
+tr.lane td{background:var(--paper);font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.cellsp{font-family:var(--mono);font-size:11.5px;color:var(--ink);padding:6px 4px 3px}
+.cellbar{height:2px;margin:0 6px 5px;background:var(--transition);opacity:.55}
+td.mig .cellbar{background:var(--migration)}
+td.single .cellbar{background:var(--single)}
+.pill{display:inline-block;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:1px 4px;border-radius:2px;margin-right:6px;vertical-align:1px;color:#fff}
+.pill.t{background:var(--transition)}
+.pill.m{background:var(--migration)}
+.pill.s{background:var(--single)}
+.rowname{font-size:12px;line-height:1.3}
+.rowmeta{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:2px}
+tr.loadrow td{border-top:1px solid var(--line);border-bottom:none;padding:8px 4px;font-family:var(--mono);font-size:11px;font-weight:600}
+tr.loadrow td.rowhd{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.loadfull{color:var(--ink)}
+.loadpart{color:var(--warn)}
+
+/* Editor */
+table.editor{width:100%;border-collapse:collapse;font-size:12.5px}
+table.editor th{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:0 8px 7px;border-bottom:1px solid var(--line)}
+table.editor td{padding:5px 8px;border-bottom:1px solid var(--hair);vertical-align:middle}
+table.editor tr.off{opacity:.45}
+table.editor tr.dragging{opacity:.3}
+table.editor tr.dragover td{border-top:2px solid var(--transition)}
+.handle{cursor:grab;color:var(--faint);font-family:var(--mono);font-size:13px;user-select:none;padding-right:2px}
+.editor input[type=number]{width:58px;padding:3px 5px;font-size:12px}
+.editor input.name{width:100%;border:1px solid transparent;background:transparent;font-family:var(--sans);font-size:12.5px;color:var(--ink);padding:3px 4px;border-radius:2px}
+.editor input.name:hover{border-color:var(--line)}
+.editor input.name:focus{border-color:var(--transition);outline:none;background:var(--panel)}
+.sizetag{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 5px;border-radius:2px;background:var(--hair);color:var(--soft)}
+.sizetag.XL{background:#F2D9D6;color:var(--over)}
+.sizetag.L{background:#F3E6CC;color:#7A5A12}
+.numcell{font-family:var(--mono);font-size:11.5px;color:var(--soft);text-align:right}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:10px;color:var(--soft);margin-top:12px}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:1px;margin-right:5px;vertical-align:-1px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;padding:9px 16px;border-radius:2px;transition:transform .22s ease;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.note{font-size:12px;color:var(--soft);margin:10px 0 0;max-width:78ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:720px){
+  .wrap{padding:14px 12px 40px}
+  .title{font-size:20px}
+  .headline{gap:16px}
+  table.grid th.rowhd,table.grid td.rowhd{min-width:200px;max-width:200px}
+}
+</style>
 </head>
 <body>
-<header>
-  <div><div class="tag">CC Roadmap Capacity Planner</div><h1>Will It Fit<br/>In A Quarter?</h1><p class="sub">Change velocity, capacity buffer, priority order, completed work, pod count or period granularity. The EOL roadmap re-derives instantly, with markdown and CSV export for Confluence/Miro.</p></div>
-  <div class="actions"><button id="copyMd">Copy markdown</button><button id="csv">Download CSV</button><button id="reset" class="secondary">Reset defaults</button></div>
-</header>
-<main class="shell">
-  <section class="panel controls" id="controls"></section>
-  <section class="summary" id="summary"></section>
-  <section class="layout">
-    <div class="panel"><div class="section-title"><h2>Initiatives & priority</h2><span class="pill">Drag ↕ to reorder</span></div><div class="table-wrap"><table id="initTable"></table></div><div class="note">Completed SP is retired at base SP. Remaining work is buffered by dividing by capacity percentage. Transition is scheduled before migration for each initiative.</div></div>
-    <div class="panel"><div class="section-title"><h2>Derived roadmap</h2><span id="periodCount" class="pill"></span></div><div class="grid"><table id="roadmap" class="roadmap"></table></div><div class="note">Cell format: allocated planned SP this period / total planned SP for that line. Zero-SP items appear as checkpoints and consume no capacity.</div></div>
-  </section>
-</main><div class="toast" id="toast"></div>
+<div class="wrap">
+
+  <div class="masthead">
+    <div>
+      <h1 class="title">CC Roadmap Capacity Planner</h1>
+      <div class="subtitle">Control Center EOL &middot; change an input, the timeline re-derives</div>
+    </div>
+    <div class="headline">
+      <div class="hl"><div class="k">Planned SP</div><div class="v" id="hlSP">&mdash;</div></div>
+      <div class="hl"><div class="k">Periods</div><div class="v" id="hlPeriods">&mdash;</div></div>
+      <div class="hl"><div class="k">Finishes</div><div class="v finish" id="hlFinish">&mdash;</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-bd">
+      <div class="controls">
+        <div class="field"><label for="velocity">Velocity SP/sprint</label><input type="number" id="velocity" min="1" value="15"></div>
+        <div class="field"><label for="sprints">Sprints/quarter</label><input type="number" id="sprints" min="1" step="0.5" value="6"></div>
+        <div class="field"><label for="pods">Pods</label><input type="number" id="pods" min="1" value="1"></div>
+        <div class="field">
+          <label>Capacity</label>
+          <div class="segmented" id="capSeg">
+            <button data-cap="60">60%</button><button data-cap="70">70%</button><button data-cap="80">80%</button><button data-cap="100">100%</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Period</label>
+          <div class="segmented" id="granSeg">
+            <button data-gran="quarter">Quarters</button><button data-gran="half">Halves</button><button data-gran="year">Years</button>
+          </div>
+        </div>
+        <div class="field"><label for="startYear">Start year</label><input type="number" id="startYear" value="2026"></div>
+        <div class="field"><label for="startQ">Start quarter</label>
+          <select id="startQ"><option value="1">Q1</option><option value="2">Q2</option><option value="3" selected>Q3</option><option value="4">Q4</option></select>
+        </div>
+        <div class="field"><label>Capacity per period</label><div class="derived" id="perPeriod">&mdash;<small id="perPeriodNote"></small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd">
+      <h2>Roadmap</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="copyMd">Copy as markdown</button>
+        <button class="btn" id="dlCsv">Download CSV</button>
+      </div>
+    </div>
+    <div class="panel-bd">
+      <div class="ribbon" id="ribbon"></div>
+      <div class="gridscroll" style="margin-top:14px"><table class="grid" id="grid"></table></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--transition)"></span>Transition / tooling</span>
+        <span><span class="swatch" style="background:var(--migration)"></span>Migration</span>
+        <span><span class="swatch" style="background:var(--single)"></span>Single line, migrations baked in</span>
+        <span>Cells read (SP this period / SP for that line)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-hd">
+      <h2>Initiatives</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="hint">Drag to set priority</span>
+        <button class="btn" id="resetBtn">Reset to defaults</button>
+      </div>
+    </div>
+    <div class="panel-bd">
+      <table class="editor" id="editor"></table>
+      <p class="note">Completed SP is retired at base, without the capacity buffer. Remaining work is divided by the capacity percentage, so the buffer is visible in the numbers rather than hidden in an assumption. Transition always runs before migration for the same initiative.</p>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-const STORAGE='willitfitinaquarter.v1';
-const TSHIRT={XS:10,S:30,M:70,L:200,XL:400,Custom:0};
-const DEFAULTS={velocity:15,sprintsPerQuarter:6,pods:1,capacityPct:70,granularity:'half',startYear:2026,startQuarter:3,initiatives:[
- {id:'companies',swimlane:'Identity Management',name:'Companies',ticket:'CC-EOL-COMP',shirt:'XL',base:400,transitionPct:80,migrationPct:20,completedTransition:85,completedMigration:0,include:true,baked:false},
- {id:'domains',swimlane:'Identity Management',name:'Domains',ticket:'CC-EOL-DOM',shirt:'L',base:200,transitionPct:80,migrationPct:20,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'users',swimlane:'Identity Management',name:'Users',ticket:'CC-EOL-USR',shirt:'XL',base:400,transitionPct:80,migrationPct:20,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'groups',swimlane:'Identity Management',name:'Groups',ticket:'CC-EOL-GRP',shirt:'Custom',base:0,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'entitlements',swimlane:'Access Management',name:'Entitlements',ticket:'CC-EOL-ENT',shirt:'XL',base:400,transitionPct:50,migrationPct:50,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'saml',swimlane:'Access Management',name:'SAML',ticket:'CC-EOL-SAML',shirt:'L',base:200,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'imap',swimlane:'Connectors',name:'IMAP',ticket:'CC-EOL-IMAP',shirt:'M',base:70,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'m365smtp',swimlane:'Connectors',name:'M365 SMTP',ticket:'CC-EOL-M365',shirt:'S',base:30,transitionPct:20,migrationPct:80,completedTransition:6,completedMigration:0,include:true,baked:false},
- {id:'archiveimport',swimlane:'Connectors',name:'Archive Import',ticket:'CC-EOL-ARCHIMP',shirt:'XL',base:400,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'search',swimlane:'Complex & Umbrella',name:'Search & Discovery',ticket:'CC-EOL-SRCH',shirt:'XL',base:400,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'policy',swimlane:'Complex & Umbrella',name:'Policy Management',ticket:'CC-EOL-POL',shirt:'S',base:30,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'roles',swimlane:'Access Management',name:'Roles & Permissions',ticket:'CC-EOL-RBAC',shirt:'S',base:30,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'audit',swimlane:'Residual',name:'Audit Logs',ticket:'CC-EOL-AUDIT',shirt:'XS',base:10,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'notifications',swimlane:'Residual',name:'Notifications',ticket:'CC-EOL-NOTIF',shirt:'Custom',base:0,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'billing',swimlane:'Residual',name:'Billing Hooks',ticket:'CC-EOL-BILL',shirt:'Custom',base:0,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:true,baked:false},
- {id:'migrations-baked',swimlane:'Residual',name:'Residual tooling (migrations baked in)',ticket:'CC-EOL-TOOLS',shirt:'Custom',base:0,transitionPct:100,migrationPct:0,completedTransition:0,completedMigration:0,include:true,baked:true},
- {id:'archive-admin',swimlane:'Residual',name:'Archive Administration',ticket:'CC-EOL-ARCHADM',shirt:'Custom',base:0,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:false,baked:false},
- {id:'reports-admin',swimlane:'Residual',name:'Reports Administration',ticket:'CC-EOL-REPORTS',shirt:'Custom',base:0,transitionPct:20,migrationPct:80,completedTransition:0,completedMigration:0,include:false,baked:false}
-]};
-let state=load(); let dragIndex=null;
-function load(){try{return JSON.parse(localStorage.getItem(STORAGE))||structuredClone(DEFAULTS)}catch{return structuredClone(DEFAULTS)}}
-function save(){localStorage.setItem(STORAGE,JSON.stringify(state))}
-function periodQuarters(){return state.granularity==='quarter'?1:state.granularity==='year'?4:2}
-function periodLabel(i){let q=Number(state.startQuarter)+i*periodQuarters();let y=Number(state.startYear);while(q>4){q-=4;y++} if(state.granularity==='quarter')return `Q${q} ${y}`; if(state.granularity==='year')return `${y}`; return q<=2?`H1 ${y}`:`H2 ${y}`}
-function capPerPeriod(){return Number(state.velocity)*Number(state.sprintsPerQuarter)*periodQuarters()*Number(state.pods)}
-function money(n){return (Math.round(n*10)/10).toLocaleString(undefined,{maximumFractionDigits:1})}
-function lineItems(){const frac=Number(state.capacityPct)/100;let out=[]; for(const it of state.initiatives){if(!it.include)continue; const transBase=it.baked?it.base:it.base*(it.transitionPct/100); const migBase=it.baked?0:it.base*(it.migrationPct/100); const add=(kind,total,done)=>{const rem=Math.max(0,total-Number(done||0)); const planned=frac>0?rem/frac:rem; out.push({id:it.id+'-'+kind,initiative:it.name,ticket:it.ticket,swimlane:it.swimlane,kind,totalBase:total,done:Number(done||0),remainingBase:rem,totalPlanned:planned,allocations:{},checkpoint:total===0});}; add(it.baked?'Work':'Transition',transBase,it.completedTransition); if(!it.baked && (migBase>0 || it.base===0)) add('Migration',migBase,it.completedMigration)} return out}
-function allocate(){const lines=lineItems(); const cap=capPerPeriod(); let p=0,used=0,loads=[]; for(const l of lines){ if(l.totalPlanned===0){l.allocations[p]=(l.allocations[p]||0); continue} let rem=l.totalPlanned; while(rem>0.0001){if(!loads[p])loads[p]=0; const space=Math.max(0,cap-used); if(space<0.0001){p++;used=0;continue} const take=Math.min(space,rem); l.allocations[p]=(l.allocations[p]||0)+take; loads[p]+=take; used+=take; rem-=take; if(used>=cap-0.0001){p++;used=0}}} const maxP=Math.max(lines.reduce((m,l)=>Math.max(m,...Object.keys(l.allocations).map(Number),0),0),loads.length-1,0); return {lines,loads,periods:Array.from({length:maxP+1},(_,i)=>periodLabel(i)),cap}}
-function renderControls(){const c=document.getElementById('controls'); c.innerHTML=''; const fields=[['velocity','Velocity / sprint','number'],['sprintsPerQuarter','Sprints / quarter','number'],['pods','Pod count','number'],['capacityPct','Capacity %','number'],['granularity','Granularity','select'],['startYear','Start year','number'],['startQuarter','Start quarter','number']]; for(const [key,label,type] of fields){const div=document.createElement('div');div.className='field';div.innerHTML=`<label>${label}</label>`; let el;if(type==='select'){el=document.createElement('select'); [['quarter','Quarters'],['half','Halves'],['year','Years']].forEach(([v,t])=>{let o=new Option(t,v);el.add(o)});el.value=state[key]}else{el=document.createElement('input');el.type='number';el.step=key==='capacityPct'?5:1;el.value=state[key]} el.oninput=()=>{state[key]=type==='select'?el.value:Number(el.value); save(); render()}; div.appendChild(el); c.appendChild(div)}}
-function renderSummary(data){const base=state.initiatives.filter(i=>i.include).reduce((s,i)=>s+Number(i.base||0),0); const rem=data.lines.reduce((s,l)=>s+l.remainingBase,0); const planned=data.lines.reduce((s,l)=>s+l.totalPlanned,0); const finish=data.periods[data.periods.length-1]; document.getElementById('summary').innerHTML=`<div class="panel card"><div class="label">Included base SP</div><div class="metric">${money(base)}</div></div><div class="panel card"><div class="label">Remaining base SP</div><div class="metric">${money(rem)}</div></div><div class="panel card"><div class="label">Planned SP w/ buffer</div><div class="metric">${money(planned)}</div></div><div class="panel card"><div class="label">Finish period</div><div class="metric">${finish}</div></div>`; document.getElementById('periodCount').textContent=`${data.periods.length} period${data.periods.length===1?'':'s'} · cap ${money(data.cap)}/period`}
-function renderInitiatives(){const tbl=document.getElementById('initTable'); let html='<thead><tr><th></th><th>In</th><th>Swimlane</th><th>Name</th><th>Ticket</th><th>Size</th><th>Base</th><th>T%</th><th>M%</th><th>T done</th><th>M done</th><th>Baked</th></tr></thead><tbody>'; state.initiatives.forEach((it,i)=>{html+=`<tr draggable="true" data-i="${i}" class="${it.include?'':'off'}"><td class="handle">↕</td><td><input type="checkbox" data-k="include" ${it.include?'checked':''}></td><td><input class="name" data-k="swimlane" value="${esc(it.swimlane)}"></td><td><input class="name" data-k="name" value="${esc(it.name)}"></td><td><input class="ticket" data-k="ticket" value="${esc(it.ticket)}"></td><td><select data-k="shirt">${Object.keys(TSHIRT).map(s=>`<option ${it.shirt===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input class="tiny" type="number" data-k="base" value="${it.base}"></td><td><input class="tiny" type="number" data-k="transitionPct" value="${it.transitionPct}"></td><td><input class="tiny" type="number" data-k="migrationPct" value="${it.migrationPct}"></td><td><input class="tiny" type="number" data-k="completedTransition" value="${it.completedTransition}"></td><td><input class="tiny" type="number" data-k="completedMigration" value="${it.completedMigration}"></td><td><input type="checkbox" data-k="baked" ${it.baked?'checked':''}></td></tr>`}); html+='</tbody>'; tbl.innerHTML=html; tbl.querySelectorAll('tbody tr').forEach(row=>{row.ondragstart=()=>dragIndex=Number(row.dataset.i); row.ondragover=e=>e.preventDefault(); row.ondrop=()=>{const to=Number(row.dataset.i); if(dragIndex===null||dragIndex===to)return; const [x]=state.initiatives.splice(dragIndex,1); state.initiatives.splice(to,0,x); dragIndex=null; save(); render()}; row.querySelectorAll('input,select').forEach(el=>{el.onchange=el.oninput=()=>{const i=Number(row.dataset.i), k=el.dataset.k; let v=el.type==='checkbox'?el.checked:el.value; if(['base','transitionPct','migrationPct','completedTransition','completedMigration'].includes(k)) v=Number(v); state.initiatives[i][k]=v; if(k==='shirt'&&v!=='Custom') state.initiatives[i].base=TSHIRT[v]; if(k==='transitionPct') state.initiatives[i].migrationPct=Math.max(0,100-Number(v)); if(k==='migrationPct') state.initiatives[i].transitionPct=Math.max(0,100-Number(v)); save(); render()}})})}
-function renderRoadmap(data){let html='<thead><tr><th>Line item</th>'+data.periods.map(p=>`<th>${p}</th>`).join('')+'</tr><tr><th>Load</th>'+data.periods.map((p,i)=>{const pct=(data.loads[i]||0)/data.cap*100; const cls=pct>100?'bad':pct>88?'warn':'good'; return `<th><span class="load ${cls}">${money(data.loads[i]||0)} / ${money(data.cap)}</span><div class="cellbar"><div class="fill" style="width:${Math.min(100,pct)}%"></div></div></th>`}).join('')+'</tr></thead><tbody>'; let last=''; for(const l of data.lines){if(l.swimlane!==last){html+=`<tr><td class="swim" colspan="${data.periods.length+1}">${esc(l.swimlane)}</td></tr>`; last=l.swimlane} html+=`<tr><td><strong>${esc(l.initiative)}</strong> <span class="pill">${esc(l.kind)}</span><br><span style="color:var(--muted)">${esc(l.ticket)} · base ${money(l.totalBase)} · done ${money(l.done)}</span></td>`; data.periods.forEach((p,i)=>{const a=l.allocations[i]||0; html+=`<td>${a?`${money(a)} / ${money(l.totalPlanned)}`:(l.checkpoint&&i===0?'Checkpoint':'')} ${a?`<div class="cellbar"><div class="fill" style="width:${Math.min(100,a/l.totalPlanned*100)}%"></div></div>`:''}</td>`}); html+='</tr>'} html+='</tbody>'; document.getElementById('roadmap').innerHTML=html}
-function markdown(){const d=allocate(); let s='| Initiative | Line | Ticket | '+d.periods.join(' | ')+' |\n|---|---|---|'+d.periods.map(()=> '---|').join('')+'\n'; for(const l of d.lines){s+=`| ${l.initiative} | ${l.kind} | ${l.ticket} | `+d.periods.map((_,i)=>l.allocations[i]?`${money(l.allocations[i])} / ${money(l.totalPlanned)}`:(l.checkpoint&&i===0?'Checkpoint':'')).join(' | ')+' |\n'} s+='| Load |  |  | '+d.periods.map((_,i)=>`${money(d.loads[i]||0)} / ${money(d.cap)}`).join(' | ')+' |\n'; return s}
-function csvText(){const d=allocate(); const rows=[['Initiative','Line','Ticket','Swimlane','Total Planned SP',...d.periods]]; for(const l of d.lines) rows.push([l.initiative,l.kind,l.ticket,l.swimlane,money(l.totalPlanned),...d.periods.map((_,i)=>l.allocations[i]?money(l.allocations[i]):(l.checkpoint&&i===0?'Checkpoint':''))]); rows.push(['Load','','','',money(d.cap),...d.periods.map((_,i)=>money(d.loads[i]||0))]); return rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function render(){renderControls(); const d=allocate(); renderSummary(d); renderInitiatives(); renderRoadmap(d)}
-document.getElementById('copyMd').onclick=async()=>{await navigator.clipboard.writeText(markdown());toast('Markdown copied')};
-document.getElementById('csv').onclick=()=>{const blob=new Blob([csvText()],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cc-roadmap-capacity-planner.csv'; a.click(); URL.revokeObjectURL(a.href); toast('CSV downloaded')};
-document.getElementById('reset').onclick=()=>{if(confirm('Reset planner to defaults?')){state=structuredClone(DEFAULTS);save();render();toast('Reset complete')}};
-render();
+"use strict";
+
+var SIZE_SP = {"0":0,XS:10,S:30,M:70,L:200,XL:400};
+var LANES = ["Identity Management","Access Management","Connectors","Complex & Umbrella","Residual"];
+
+function defaults(){
+  return [
+    {id:"upauth778", name:"Username & Password Authentication - SM TO AM", ticket:"INITS-778", lane:"Access Management", size:"M", baseSP:70, splitT:1, single:true, doneT:0, doneM:0, on:true},
+    {id:"ccdep", name:"CC Deprecation of Unused Components, Pages, and APIs", ticket:"", lane:"Residual", size:"M", baseSP:70, splitT:1, single:true, doneT:0, doneM:0, on:true},
+    {id:"companies", name:"Identity Management - COMPANIES", ticket:"INITS-1898", lane:"Identity Management", size:"L", baseSP:200, splitT:0.8, single:false, doneT:85, doneM:0, on:true},
+    {id:"saml", name:"SAML Authentication", ticket:"INITS-851", lane:"Access Management", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"imap", name:"IMAP to Connectors Administration", ticket:"INITS-1002", lane:"Connectors", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"m365", name:"SMTP - MSO365", ticket:"INITS-1000", lane:"Connectors", size:"M", baseSP:70, splitT:0.2, single:false, doneT:14, doneM:0, on:true},
+    {id:"domains", name:"Identity Management - DOMAINS", ticket:"", lane:"Identity Management", size:"M", baseSP:70, splitT:0.8, single:false, doneT:0, doneM:0, on:true},
+    {id:"users", name:"Identity Management - USERS", ticket:"", lane:"Identity Management", size:"L", baseSP:200, splitT:0.8, single:false, doneT:0, doneM:0, on:true},
+    {id:"upauth777", name:"Username and PW - CC TO AM", ticket:"INITS-777", lane:"Access Management", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"google", name:"SMTP - Google", ticket:"INITS-1001", lane:"Connectors", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"customeml", name:"SMTP - Custom EML, On Premise & Hosted", ticket:"INITS-1049", lane:"Connectors", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"entitlements", name:"Entitlements, Roles & Role Assignments", ticket:"INITS-2027", lane:"Access Management", size:"L", baseSP:200, splitT:0.5, single:false, doneT:0, doneM:0, on:true},
+    {id:"groups", name:"Identity Management - GROUPS", ticket:"", lane:"Identity Management", size:"0", baseSP:0, splitT:0.8, single:false, doneT:0, doneM:0, on:true},
+    {id:"comprel", name:"Company Relationships", ticket:"", lane:"Identity Management", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"complex", name:"Complex & Umbrella Customers", ticket:"", lane:"Complex & Umbrella", size:"M", baseSP:70, splitT:0.2, single:false, doneT:0, doneM:0, on:true},
+    {id:"eventviewer", name:"Stand Alone Event Viewer & Events", ticket:"INITS-1862", lane:"Residual", size:"XL", baseSP:400, splitT:1, single:true, doneT:0, doneM:0, on:true},
+    {id:"archive", name:"Archive Administration", ticket:"", lane:"Residual", size:"XL", baseSP:400, splitT:1, single:true, doneT:0, doneM:0, on:false},
+    {id:"reports", name:"Reports Administration", ticket:"", lane:"Residual", size:"XL", baseSP:400, splitT:1, single:true, doneT:0, doneM:0, on:false}
+  ];
+}
+
+var S = {
+  velocity:15, sprints:6, pods:1, cap:60, gran:"half",
+  startYear:2026, startQ:3,
+  items: defaults()
+};
+
+var KEY = "cc-roadmap-planner-v1";
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    var p = JSON.parse(raw);
+    if(!p || !p.items || !p.items.length) return;
+    ["velocity","sprints","pods","cap","gran","startYear","startQ"].forEach(function(k){ if(p[k]!==undefined) S[k]=p[k]; });
+    S.items = p.items;
+  }catch(e){}
+}
+
+/* ---------- period helpers ---------- */
+function qPerPeriod(){ return S.gran==="quarter"?1:(S.gran==="half"?2:4); }
+
+function periodLabel(i){
+  var startAbsQ = S.startYear*4 + (S.startQ-1);
+  if(S.gran==="quarter"){
+    var a = startAbsQ + i;
+    return "Q"+((a%4)+1)+" "+Math.floor(a/4);
+  }
+  if(S.gran==="half"){
+    var h0 = Math.floor(startAbsQ/2) + i;
+    return Math.floor(h0/2)+" H"+((h0%2)+1);
+  }
+  return String(S.startYear + i);
+}
+
+function periodCapacity(){
+  return Math.round(S.velocity * S.sprints * qPerPeriod() * S.pods);
+}
+
+/* ---------- engine ---------- */
+function buildLines(){
+  var capF = S.cap/100;
+  var lines = [];
+  S.items.forEach(function(it){
+    if(!it.on) return;
+    if(it.single){
+      var rem = Math.max(0, it.baseSP - it.doneT);
+      lines.push({item:it, kind:"single", label:it.name, planned:Math.round(rem/capF), baseRemaining:rem});
+    }else{
+      var tBase = Math.round(it.baseSP*it.splitT);
+      var mBase = it.baseSP - tBase;
+      var tRem = Math.max(0, tBase - it.doneT);
+      var mRem = Math.max(0, mBase - it.doneM);
+      lines.push({item:it, kind:"t", label:it.name+": Transition", planned:Math.round(tRem/capF), baseRemaining:tRem});
+      lines.push({item:it, kind:"m", label:it.name+": Migration", planned:Math.round(mRem/capF), baseRemaining:mRem});
+    }
+  });
+  return lines;
+}
+
+function allocate(lines){
+  var cap = periodCapacity();
+  var pi = 0, used = 0;
+  var loads = [];
+  function bump(){ loads[pi] = used; pi++; used = 0; }
+  lines.forEach(function(L){
+    L.alloc = {};
+    if(L.planned <= 0){ L.checkpoint = pi; return; }
+    var rem = L.planned;
+    while(rem > 0){
+      var free = cap - used;
+      if(free <= 0){ bump(); continue; }
+      var take = Math.min(free, rem);
+      L.alloc[pi] = (L.alloc[pi]||0) + take;
+      used += take; rem -= take;
+    }
+  });
+  loads[pi] = used;
+  return {loads:loads, periods:loads.length, cap:cap};
+}
+
+function compute(){
+  var lines = buildLines();
+  var res = allocate(lines);
+  var total = lines.reduce(function(a,L){return a+L.planned;},0);
+  return {lines:lines, loads:res.loads, periods:Math.max(1,res.periods), cap:res.cap, total:total};
+}
+
+/* ---------- render ---------- */
+function el(tag, cls, txt){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(txt !== undefined && txt !== null) n.textContent = txt;
+  return n;
+}
+
+function render(){
+  var M = compute();
+
+  document.getElementById("hlSP").textContent = M.total.toLocaleString();
+  document.getElementById("hlPeriods").textContent = M.periods;
+  document.getElementById("hlFinish").textContent = M.total>0 ? periodLabel(M.periods-1) : "n/a";
+  document.getElementById("perPeriod").firstChild.nodeValue = M.cap + " SP";
+  document.getElementById("perPeriodNote").textContent =
+    S.velocity+" x "+S.sprints+" x "+qPerPeriod()+"q"+(S.pods>1?(" x "+S.pods+" pods"):"");
+
+  renderRibbon(M);
+  renderGrid(M);
+  renderEditor(M);
+  save();
+}
+
+function renderRibbon(M){
+  var r = document.getElementById("ribbon");
+  r.innerHTML = "";
+  for(var i=0;i<M.periods;i++){
+    var load = M.loads[i]||0;
+    var pct = M.cap>0 ? Math.min(100, load/M.cap*100) : 0;
+    var full = load >= M.cap;
+    var d = el("div","rib"+(full?" full":(load>0?" tail":"")));
+    d.appendChild(el("div","lab",periodLabel(i)));
+    var g = el("div","gauge");
+    var f = el("div","fill");
+    f.style.height = pct+"%";
+    g.appendChild(f);
+    d.appendChild(g);
+    var n = el("div","num");
+    n.appendChild(el("span",null,load));
+    n.appendChild(el("span",null,"/"+M.cap));
+    d.appendChild(n);
+    r.appendChild(d);
+  }
+}
+
+function renderGrid(M){
+  var t = document.getElementById("grid");
+  t.innerHTML = "";
+  var thead = el("thead"), hr = el("tr");
+  hr.appendChild(el("th","rowhd","Line item"));
+  for(var i=0;i<M.periods;i++) hr.appendChild(el("th",null,periodLabel(i)));
+  thead.appendChild(hr); t.appendChild(thead);
+
+  var tb = el("tbody");
+  var seen = {};
+  var ordered = [];
+  M.lines.forEach(function(L){
+    var lane = L.item.lane;
+    if(!seen[lane]){ seen[lane]=true; ordered.push({lane:lane}); }
+  });
+
+  // group by lane, preserving first-appearance order, but keep priority order within lane
+  ordered.forEach(function(g){
+    var laneRow = el("tr","lane");
+    var td = el("td",null,g.lane);
+    td.colSpan = M.periods+1;
+    laneRow.appendChild(td); tb.appendChild(laneRow);
+
+    M.lines.forEach(function(L){
+      if(L.item.lane !== g.lane) return;
+      var tr = el("tr");
+      var hd = el("td","rowhd");
+      var pill = el("span","pill "+(L.kind==="t"?"t":L.kind==="m"?"m":"s"), L.kind==="t"?"T":L.kind==="m"?"M":"ALL");
+      var nm = el("div","rowname");
+      nm.appendChild(pill);
+      nm.appendChild(document.createTextNode(L.item.name));
+      hd.appendChild(nm);
+      var meta = [];
+      if(L.item.ticket) meta.push(L.item.ticket);
+      meta.push(L.planned+" SP");
+      if(L.planned===0) meta.push("complete or zero");
+      hd.appendChild(el("div","rowmeta",meta.join("  \u00b7  ")));
+      tr.appendChild(hd);
+
+      for(var i=0;i<M.periods;i++){
+        var td2 = el("td", L.kind==="m"?"mig":(L.kind==="single"?"single":""));
+        var sp = L.alloc ? L.alloc[i] : 0;
+        if(sp){
+          td2.appendChild(el("div","cellsp","("+sp+"/"+L.planned+")"));
+          var bar = el("div","cellbar");
+          bar.style.width = Math.max(6, Math.min(100, sp/M.cap*100))+"%";
+          bar.style.marginLeft = "auto"; bar.style.marginRight = "auto";
+          td2.appendChild(bar);
+        }else if(L.checkpoint === i){
+          td2.appendChild(el("div","cellsp","(0/0)"));
+        }
+        tr.appendChild(td2);
+      }
+      tb.appendChild(tr);
+    });
+  });
+
+  var lr = el("tr","loadrow");
+  lr.appendChild(el("td","rowhd","Load"));
+  for(var j=0;j<M.periods;j++){
+    var load = M.loads[j]||0;
+    var c = el("td", load>=M.cap ? "loadfull":"loadpart", load+"/"+M.cap);
+    lr.appendChild(c);
+  }
+  tb.appendChild(lr);
+  t.appendChild(tb);
+}
+
+var dragId = null;
+
+function renderEditor(){
+  var t = document.getElementById("editor");
+  t.innerHTML = "";
+  var thead = el("thead"), hr = el("tr");
+  ["","On","Initiative","Ticket","Lane","Size","Base SP","Split T/M","Done T","Done M","Remaining"].forEach(function(h){
+    hr.appendChild(el("th",null,h));
+  });
+  thead.appendChild(hr); t.appendChild(thead);
+
+  var tb = el("tbody");
+  S.items.forEach(function(it,idx){
+    var tr = el("tr", it.on?"":"off");
+    tr.draggable = true;
+    tr.dataset.id = it.id;
+
+    tr.addEventListener("dragstart", function(e){ dragId = it.id; tr.classList.add("dragging"); e.dataTransfer.effectAllowed="move"; });
+    tr.addEventListener("dragend", function(){ dragId=null; tr.classList.remove("dragging"); Array.prototype.forEach.call(t.querySelectorAll("tr"),function(r){r.classList.remove("dragover");}); });
+    tr.addEventListener("dragover", function(e){ e.preventDefault(); tr.classList.add("dragover"); });
+    tr.addEventListener("dragleave", function(){ tr.classList.remove("dragover"); });
+    tr.addEventListener("drop", function(e){
+      e.preventDefault(); tr.classList.remove("dragover");
+      if(!dragId || dragId===it.id) return;
+      var from = S.items.findIndex(function(x){return x.id===dragId;});
+      var to = S.items.findIndex(function(x){return x.id===it.id;});
+      if(from<0||to<0) return;
+      var moved = S.items.splice(from,1)[0];
+      S.items.splice(to,0,moved);
+      render();
+    });
+
+    var h = el("td"); h.appendChild(el("span","handle","\u2261")); tr.appendChild(h);
+
+    var onTd = el("td");
+    var cb = document.createElement("input"); cb.type="checkbox"; cb.checked=!!it.on;
+    cb.addEventListener("change", function(){ it.on = cb.checked; render(); });
+    onTd.appendChild(cb); tr.appendChild(onTd);
+
+    var nameTd = el("td");
+    var nameIn = document.createElement("input");
+    nameIn.type="text"; nameIn.className="name"; nameIn.value=it.name;
+    nameIn.addEventListener("change", function(){ it.name = nameIn.value; render(); });
+    nameTd.appendChild(nameIn); tr.appendChild(nameTd);
+
+    tr.appendChild(el("td","numcell",it.ticket||"\u2014"));
+
+    var laneTd = el("td");
+    var laneSel = document.createElement("select");
+    LANES.forEach(function(l){
+      var o = document.createElement("option"); o.value=l; o.textContent=l;
+      if(l===it.lane) o.selected=true; laneSel.appendChild(o);
+    });
+    laneSel.addEventListener("change", function(){ it.lane = laneSel.value; render(); });
+    laneTd.appendChild(laneSel); tr.appendChild(laneTd);
+
+    var sizeTd = el("td");
+    var sizeSel = document.createElement("select");
+    ["0","XS","S","M","L","XL"].forEach(function(s){
+      var o=document.createElement("option"); o.value=s; o.textContent=s;
+      if(s===it.size) o.selected=true; sizeSel.appendChild(o);
+    });
+    sizeSel.addEventListener("change", function(){ it.size=sizeSel.value; it.baseSP=SIZE_SP[it.size]; render(); });
+    sizeTd.appendChild(sizeSel); tr.appendChild(sizeTd);
+
+    tr.appendChild(numCell(it,"baseSP"));
+
+    var splitTd = el("td");
+    if(it.single){
+      splitTd.appendChild(el("span","hint","single"));
+    }else{
+      var ss = document.createElement("select");
+      [[0.2,"20 / 80"],[0.5,"50 / 50"],[0.8,"80 / 20"]].forEach(function(p){
+        var o=document.createElement("option"); o.value=p[0]; o.textContent=p[1];
+        if(Math.abs(p[0]-it.splitT)<0.001) o.selected=true; ss.appendChild(o);
+      });
+      ss.addEventListener("change", function(){ it.splitT = parseFloat(ss.value); render(); });
+      splitTd.appendChild(ss);
+    }
+    tr.appendChild(splitTd);
+
+    tr.appendChild(numCell(it,"doneT"));
+    var dm = numCell(it,"doneM");
+    if(it.single) dm.innerHTML = "<span class='hint'>\u2014</span>";
+    tr.appendChild(dm);
+
+    var tBase = it.single ? it.baseSP : Math.round(it.baseSP*it.splitT);
+    var mBase = it.single ? 0 : it.baseSP - tBase;
+    var rem = Math.max(0,tBase-it.doneT) + Math.max(0,mBase-it.doneM);
+    tr.appendChild(el("td","numcell", rem + " base"));
+
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+function numCell(it, key){
+  var td = el("td");
+  var inp = document.createElement("input");
+  inp.type="number"; inp.min="0"; inp.value=it[key];
+  inp.addEventListener("change", function(){
+    var v = parseInt(inp.value,10); if(isNaN(v)||v<0) v=0;
+    it[key]=v; render();
+  });
+  td.appendChild(inp);
+  return td;
+}
+
+/* ---------- exports ---------- */
+function toMarkdown(){
+  var M = compute();
+  var head = ["Initiative"], sep = ["---"];
+  for(var i=0;i<M.periods;i++){ head.push(periodLabel(i)); sep.push("---"); }
+  var rows = ["| "+head.join(" | ")+" |", "|"+sep.join("|")+"|"];
+  var lanesDone = {};
+  M.lines.forEach(function(L){
+    if(!lanesDone[L.item.lane]){
+      lanesDone[L.item.lane]=true;
+      var blanks=[]; for(var k=0;k<M.periods;k++) blanks.push("");
+      rows.push("| **"+L.item.lane.toUpperCase()+"** | "+blanks.join(" | ")+" |");
+    }
+    var cells=[];
+    for(var j=0;j<M.periods;j++){
+      var sp = L.alloc ? L.alloc[j] : 0;
+      cells.push(sp ? "("+sp+"/"+L.planned+")" : (L.checkpoint===j ? "(0/0)" : ""));
+    }
+    var suffix = L.kind==="t" ? ": Transition" : L.kind==="m" ? ": Migration" : "";
+    var tick = L.item.ticket ? " ("+L.item.ticket+")" : "";
+    rows.push("| "+L.item.name+tick+suffix+" | "+cells.join(" | ")+" |");
+  });
+  var loads=[];
+  for(var n=0;n<M.periods;n++) loads.push((M.loads[n]||0)+"/"+M.cap);
+  rows.push("| **LOAD** | "+loads.join(" | ")+" |");
+  return rows.join("\n");
+}
+
+function toCsv(){
+  var M = compute();
+  var out = ["Lane,Line item,Ticket,Planned SP,Start,End"];
+  M.lines.forEach(function(L){
+    var keys = Object.keys(L.alloc||{}).map(Number).sort(function(a,b){return a-b;});
+    var start = keys.length ? periodLabel(keys[0]) : (L.checkpoint!==undefined?periodLabel(L.checkpoint):"");
+    var end = keys.length ? periodLabel(keys[keys.length-1]) : start;
+    var suffix = L.kind==="t" ? ": Transition" : L.kind==="m" ? ": Migration" : "";
+    out.push([L.item.lane, '"'+L.item.name+suffix+'"', L.item.ticket, L.planned, start, end].join(","));
+  });
+  return out.join("\n");
+}
+
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 1900);
+}
+
+/* ---------- wiring ---------- */
+function bindNum(id, key, min){
+  var e = document.getElementById(id);
+  e.value = S[key];
+  e.addEventListener("change", function(){
+    var v = parseFloat(e.value);
+    if(isNaN(v) || v < (min||0)) v = min||0;
+    S[key] = v; e.value = v; render();
+  });
+}
+
+function bindSeg(id, attr, key, cast){
+  var box = document.getElementById(id);
+  Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){
+      S[key] = cast ? cast(b.dataset[attr]) : b.dataset[attr];
+      syncSeg(id, attr, key); render();
+    });
+  });
+}
+function syncSeg(id, attr, key){
+  var box = document.getElementById(id);
+  Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
+    b.setAttribute("aria-pressed", String(b.dataset[attr]) === String(S[key]));
+  });
+}
+
+function init(){
+  load();
+  bindNum("velocity","velocity",1);
+  bindNum("sprints","sprints",1);
+  bindNum("pods","pods",1);
+  bindNum("startYear","startYear",2000);
+  var sq = document.getElementById("startQ");
+  sq.value = S.startQ;
+  sq.addEventListener("change", function(){ S.startQ = parseInt(sq.value,10); render(); });
+
+  bindSeg("capSeg","cap","cap",function(v){return parseInt(v,10);});
+  bindSeg("granSeg","gran","gran",null);
+  syncSeg("capSeg","cap","cap");
+  syncSeg("granSeg","gran","gran");
+
+  document.getElementById("copyMd").addEventListener("click", function(){
+    var md = toMarkdown();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(md).then(function(){ toast("Markdown copied"); },function(){ fallbackCopy(md); });
+    }else fallbackCopy(md);
+  });
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Markdown copied"); }
+    catch(e){ toast("Copy failed, select manually"); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("dlCsv").addEventListener("click", function(){
+    var blob = new Blob([toCsv()], {type:"text/csv"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cc-roadmap.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("CSV downloaded");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    S.velocity=15; S.sprints=6; S.pods=1; S.cap=60; S.gran="half"; S.startYear=2026; S.startQ=3;
+    S.items = defaults();
+    document.getElementById("velocity").value=15;
+    document.getElementById("sprints").value=6;
+    document.getElementById("pods").value=1;
+    document.getElementById("startYear").value=2026;
+    document.getElementById("startQ").value=3;
+    syncSeg("capSeg","cap","cap"); syncSeg("granSeg","gran","gran");
+    render(); toast("Reset to defaults");
+  });
+
+  render();
+}
+document.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
